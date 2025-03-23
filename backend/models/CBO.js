@@ -29,31 +29,31 @@ const CBOSchema = new mongoose.Schema(
 
     // ✅ Fix `files` structure: Make sure all fields follow `{ file: String }`
     files: {
-      rctResolution: { file: { type: String } },
-      dti: { file: { type: String }, territorialScope: String, dateOfIssuance: Date, dateOfValidity: Date },
-      sec: { file: { type: String }, typeOfRegistration: String, registryNo: String, dateOfIssuance: Date, dateOfValidity: Date },
-      cda: { file: { type: String }, typeOfCooperative: String, registryNo: String, dateOfIssuance: Date, dateOfValidity: Date },
-      csoNpoNgoPo: { file: { type: String }, agencyIssuer: String, registryNo: String, dateOfIssuance: Date, dateOfValidity: Date },
-      doleRule1020: { file: { type: String }, registryNo: String, dateOfIssuance: Date, dateOfValidity: Date },
-
-      bankBook: { file: { type: String } },
-      auditedFinancialStatement: { file: { type: String }, year: Number },
-      latestITR: { file: { type: String }, year: Number },
-      salesInvoice: { file: { type: String } },
-
-      businessPermit: { file: { type: String }, registryNo: String, dateOfIssuance: Date, dateOfValidity: Date },
-      ffeDis: { file: { type: String }, registryNo: String, dateOfIssuance: Date, dateOfValidity: Date },
-      birRegistration: { file: { type: String }, registryNo: String, dateOfIssuance: Date, dateOfValidity: Date },
-      philGeps: { file: { type: String }, registryNo: String, dateOfIssuance: Date, dateOfValidity: Date },
-      rsbsa: { file: { type: String }, registryNo: String, dateOfIssuance: Date, dateOfValidity: Date },
-      fishAr: { file: { type: String }, registryNo: String, dateOfIssuance: Date, dateOfValidity: Date },
-      fda: { file: { type: String }, registryNo: String, dateOfIssuance: Date, dateOfValidity: Date },
-      agrarianReformBeneficiaries: { file: { type: String }, registryNo: String, dateOfIssuance: Date, dateOfValidity: Date },
-      farmersAssociation: { file: { type: String }, registryNo: String, dateOfIssuance: Date, dateOfValidity: Date },
-      irrigatorsAssociation: { file: { type: String }, registryNo: String, dateOfIssuance: Date, dateOfValidity: Date },
-      laborUnionsWorkersAssoc: { file: { type: String }, registryNo: String, dateOfIssuance: Date, dateOfValidity: Date },
-      slpa: { file: { type: String }, registryNo: String, dateOfIssuance: Date, dateOfValidity: Date },
-    },
+      rctResolution: { file: String },
+      dti: { file: String, territorialScope: String, dateOfIssuance: Date, dateOfValidity: Date },
+      sec: { file: String, typeOfRegistration: String, registryNo: String, dateOfIssuance: Date, dateOfValidity: Date },
+      cda: { file: String, typeOfCooperative: String, registryNo: String, dateOfIssuance: Date, dateOfValidity: Date },
+      csoNpoNgoPo: { file: String, agencyIssuer: String, registryNo: String, dateOfIssuance: Date, dateOfValidity: Date },
+      doleRule1020: { file: String, registryNo: String, dateOfIssuance: Date, dateOfValidity: Date },
+    
+      bankBook: { file: String },
+      auditedFinancialStatement: { file: String, year: Number },
+      latestITR: { file: String, year: Number },
+      salesInvoice: { file: String },
+    
+      businessPermit: { file: String, registryNo: String, dateOfIssuance: Date, dateOfValidity: Date },
+      ffeDis: { file: String, registryNo: String, dateOfIssuance: Date, dateOfValidity: Date },
+      birRegistration: { file: String, registryNo: String, dateOfIssuance: Date, dateOfValidity: Date },
+      philGeps: { file: String, registryNo: String, dateOfIssuance: Date, dateOfValidity: Date },
+      rsbsa: { file: String, registryNo: String, dateOfIssuance: Date, dateOfValidity: Date },
+      fishAr: { file: String, registryNo: String, dateOfIssuance: Date, dateOfValidity: Date },
+      fda: { file: String, registryNo: String, dateOfIssuance: Date, dateOfValidity: Date },
+      agrarianReformBeneficiaries: { file: String, registryNo: String, dateOfIssuance: Date, dateOfValidity: Date },
+      farmersAssociation: { file: String, registryNo: String, dateOfIssuance: Date, dateOfValidity: Date },
+      irrigatorsAssociation: { file: String, registryNo: String, dateOfIssuance: Date, dateOfValidity: Date },
+      laborUnionsWorkersAssoc: { file: String, registryNo: String, dateOfIssuance: Date, dateOfValidity: Date },
+      slpa: { file: String, registryNo: String, dateOfIssuance: Date, dateOfValidity: Date },
+    }
   },
   { timestamps: true }
 );

@@ -71,11 +71,18 @@ const RegistrationForm = () => {
 
         // ✅ Append all files
         Object.keys(formData.files).forEach((fileKey) => {
-            const fileData = formData.files[fileKey];
-            if (fileData?.file) {
-                formDataToSend.append(fileKey, fileData.file);
-            }
-        });
+          const fileData = formData.files[fileKey];
+          if (fileData?.file) {
+              formDataToSend.append(fileKey, fileData.file);
+              
+              // Add this code to include the subfields
+              const subfields = {...fileData};
+              delete subfields.file; // Remove the actual file from subfields
+              if (Object.keys(subfields).length > 0) {
+                  formDataToSend.append(`${fileKey}_data`, JSON.stringify(subfields));
+              }
+          }
+      });
 
         console.log("🟢 Final FormData being sent:", [...formDataToSend.entries()]); // ✅ Debugging Output
 

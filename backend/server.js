@@ -73,6 +73,11 @@ app.post("/api/cbos", async (req, res) => {
         // ✅ Parse JSON fields properly
         const parsedData = {
             ...req.body,
+            name: req.body.name.replace(/['"]+/g, ''), 
+            shortname: req.body.shortname.replace(/['"]+/g, ''), 
+            address: req.body.address.replace(/['"]+/g, ''), 
+            description: req.body.description.replace(/['"]+/g, ''), 
+            representation: req.body.representation.replace(/['"]+/g, ''),
             operationDetails: JSON.parse(req.body.operationDetails || "{}"),
             primaryContact: JSON.parse(req.body.primaryContact || "{}"),
             secondaryContact: JSON.parse(req.body.secondaryContact || "{}"),
@@ -88,10 +93,11 @@ app.post("/api/cbos", async (req, res) => {
         Object.keys(req.files).forEach((field) => {
             filesData[field] = { file: req.files[field][0].filename };
 
-            // ✅ Add subfields from req.body
-            if (req.body[field]) {
+            // Look for field_data instead
+            const subFieldKey = `${field}_data`;
+            if (req.body[subFieldKey]) {
                 try {
-                    const subfields = JSON.parse(req.body[field]); // Ensure it's parsed correctly
+                    const subfields = JSON.parse(req.body[subFieldKey]);
                     filesData[field] = { ...filesData[field], ...subfields };
                 } catch (error) {
                     console.error(`❌ Error parsing subfields for ${field}:`, error);

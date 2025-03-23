@@ -68,9 +68,13 @@ const FileUploadStep = ({ formData, setFormData, prevStep, handleSubmit, loading
 
   
   const sections = {
-    "Legal Requirements": ["rctResolution", "dti", "sec", "cda", "csoNpoNgoPo", "doleRule1020"],
-    "Financial Requirements": ["bankBook", "auditedFinancialStatement", "latestITR", "salesInvoice"],
-    "Additional Registration/Accreditations": [
+    "Legal Requirements": [
+      "rctResolution",
+      "dti", 
+      "sec", 
+      "cda", 
+      "csoNpoNgoPo", 
+      "doleRule1020",
       "businessPermit",
       "ffeDis",
       "birRegistration",
@@ -82,6 +86,7 @@ const FileUploadStep = ({ formData, setFormData, prevStep, handleSubmit, loading
       "irrigatorsAssociation",
       "laborUnionsWorkersAssoc",
     ],
+    "Financial Requirements": ["bankBook", "auditedFinancialStatement", "latestITR", "salesInvoice"],
   };
 
   const labels = {

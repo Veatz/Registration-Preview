@@ -1,3 +1,4 @@
+import React from "react";
 import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 
@@ -6,6 +7,7 @@ const CBOdetailsPage = () => {
   const navigate = useNavigate();
   const [cbo, setCBO] = useState(null);
   const [error, setError] = useState(null);
+  const [expandedFiles, setExpandedFiles] = useState({});
 
   useEffect(() => {
     const fetchCBO = async () => {
@@ -14,11 +16,8 @@ const CBOdetailsPage = () => {
         if (!response.ok) throw new Error("Failed to fetch CBO");
   
         const json = await response.json();
-        if (cbo && cbo.files) { // ✅ Ensure `cbo` and `cbo.files` exist before logging
-          console.log("🔹 CBO Data:", cbo);
-          console.log("🔹 CBO Files:", cbo.files);
-        }
-
+        console.log("🔹 CBO Data:", json); // Log after fetching
+  
         setCBO(json);
       } catch (error) {
         console.error("❌ Error fetching CBO:", error.message);
@@ -28,6 +27,14 @@ const CBOdetailsPage = () => {
   
     fetchCBO();
   }, [id]);
+
+  // Toggle expanded state for file details
+  const toggleFileDetails = (fileKey) => {
+    setExpandedFiles(prev => ({
+      ...prev,
+      [fileKey]: !prev[fileKey]
+    }));
+  };
 
   if (error) return <p className="error-text">Error: {error}</p>;
   if (!cbo) return <p className="loading-text">Loading CBO details...</p>;
@@ -243,36 +250,72 @@ const CBOdetailsPage = () => {
         
         <h2>Legal Documents</h2>
         {cbo?.files && Object.keys(cbo.files).length > 0 ? (
-          <ul>
-            {Object.entries(cbo.files).map(([fileKey, fileData]) =>
-              fileData?.file ? (
-                <li key={fileKey}>
-                  <strong>{fileLabels[fileKey] || fileKey}:</strong>{" "}
-                  {/* ✅ Display proper label instead of file key */}
-                  <a
-                    href={`http://localhost:4000/uploads/${fileData.file}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    {fileData.file.replace(/^\d+-/, "")} {/* ✅ Show actual file name instead of "View File" */}
-                  </a>
-
-                  {/* ✅ Display subfields dynamically */}
-                  {fileData && Object.keys(fileData).length > 1 && (
-                    <ul>
-                      {Object.entries(fileData)
-                        .filter(([subField]) => subField !== "file") // ✅ Exclude "file"
-                        .map(([subField, value]) => (
-                          <li key={subField}>
-                            <strong>{subFieldLabels[subField] || subField}:</strong> {value}
-                          </li>
-                        ))}
-                    </ul>
-                  )}
-                </li>
-              ) : null
-            )}
-          </ul>
+          <div className="table-container">
+            <table className="styled-table">
+              <thead>
+                <tr>
+                  <th>Document Type</th>
+                  <th>File</th>
+                </tr>
+              </thead>
+              <tbody>
+                {Object.entries(cbo.files)
+                  .filter(([_, fileData]) => fileData?.file)
+                  .map(([fileKey, fileData]) => (
+                    <React.Fragment key={fileKey}>
+                      <tr>
+                        <td style={{ color: "#10561A", fontWeight: "600" }}>
+                          {fileLabels[fileKey] || fileKey}
+                        </td>
+                        <td>
+                          <div className="file-cell">
+                            <a
+                              href={`http://localhost:4000/uploads/${fileData.file}`}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                            >
+                              {fileData.file.replace(/^\d+-/, "")}
+                            </a>
+                            {Object.keys(fileData).length > 1 && (
+                              <button 
+                                className="toggle-details-btn"
+                                onClick={() => toggleFileDetails(fileKey)}
+                              >
+                                {expandedFiles[fileKey] ? '▲' : '▼'}
+                              </button>
+                            )}
+                          </div>
+                        </td>
+                      </tr>
+                      {expandedFiles[fileKey] && Object.keys(fileData).length > 1 && (
+                        <tr className="details-row">
+                          <td colSpan="2">
+                            <table className="nested-table">
+                              <tbody>
+                                {Object.entries(fileData)
+                                  .filter(([subField]) => subField !== "file")
+                                  .map(([subField, value]) => (
+                                    <tr key={subField}>
+                                      <td className="subfield-label">
+                                        {subFieldLabels[subField] || subField}:
+                                      </td>
+                                      <td className="subfield-value">
+                                        {subField.includes("date") && value 
+                                          ? new Date(value).toLocaleDateString()
+                                          : value}
+                                      </td>
+                                    </tr>
+                                  ))}
+                              </tbody>
+                            </table>
+                          </td>
+                        </tr>
+                      )}
+                    </React.Fragment>
+                  ))}
+              </tbody>
+            </table>
+          </div>
         ) : (
           <p>No legal documents uploaded.</p>
         )}
