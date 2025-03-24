@@ -35,36 +35,55 @@ body {
 }
 /* Header Section */
 header {
-  background-color: #FFFF;
+  background-color: #FFFF; /* White background */
   color: white;
   padding: 20px 0;
 }
 
 .header h1 {
-  color: black; /* Text color */
-  font-size: 2rem;
+  color: #fff; /* Ensures contrast */
+  font-size: 1.8rem;
   font-weight: bold;
   text-align: center;
   margin-bottom: 10px;
-  -webkit-text-stroke: 0.0.5px #EFDE1C; /* ✅ Green outline */
+  -webkit-text-stroke: 0.5px #EFDE1C; /* Stronger outline */
+  text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.8); /* Dark glow for contrast */
+  padding: 10px 20px;
+  display: inline-block;
+  background: rgba(0, 0, 0, 0.5); /* Semi-transparent background */
+  border-radius: 8px;
 }
 
+.header::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.5), transparent);
+  z-index: -1;
+}
+
+/* Navigation Container */
 header .container {
   display: flex;
-  justify-content: flex-start; /* Aligns items to the left */
+  justify-content: space-between; /* Pushes Home link to the right */
   align-items: center;
-  width: 100%;
+  width: 90%;
+  margin: 0 auto;
 }
 
+/* Logo & Title */
 header .logo-link {
-  text-decoration: none; /* Remove underline from link */
-  display: flex; /* Ensure items inside the link are displayed in a row */
-  align-items: center; /* Vertically center the logo and text */
+  text-decoration: none;
+  display: flex;
+  align-items: center;
 }
 
 header .logo-img {
-  width: 150px; /* Set the width of the logo image */
-  height: auto; /* Maintain the aspect ratio */
+  width: 150px;
+  height: auto;
   margin-right: 10px;
   margin-left: 30px;
 }
@@ -72,10 +91,70 @@ header .logo-img {
 header .logo-link h1 {
   margin: 0;
   font-family: Poppins;
-  font-size: 3rem; 
+  font-size: 2.5rem;
   font-weight: bold;
-  color: #10561A; 
+  color: #10561A;
 }
+
+/* Home Link (Upper Right) */
+/* Home Link (Upper Right) */
+.home-link {
+  color: #10561A; /* Matches title color */
+  font-size: 1.5rem;
+  font-weight: bold;
+  text-decoration: none; /* No underline by default */
+  padding: 10px 20px;
+  transition: color 0.3s ease, transform 0.2s ease, text-decoration 0.2s ease;
+}
+
+/* Hover Effect - Adds Underline */
+.home-link:hover {
+  color: #0A3D12; /* Slightly darker green */
+  text-decoration: underline;
+  transform: scale(1.05);
+}
+
+/* Active State - Keeps Underline */
+.home-link:active,
+.home-link.active {
+  color: #0A3D12; /* Darker green */
+  text-decoration: underline;
+  font-weight: bold;
+}
+
+/* Navigation Links Container */
+.nav-links {
+  display: flex;
+  gap: 20px; /* Space between links */
+  margin-left: auto; /* Align to the right */
+}
+
+/* Navigation Links */
+.nav-link {
+  color: #10561A;
+  font-size: 1.5rem;
+  font-weight: bold;
+  text-decoration: none; /* No underline by default */
+  padding: 10px 20px;
+  transition: color 0.3s ease, transform 0.2s ease, text-decoration 0.2s ease;
+}
+
+/* Hover Effect - Adds Underline */
+.nav-link:hover {
+  color: #0A3D12; /* Slightly darker green */
+  text-decoration: underline;
+  transform: scale(1.05);
+}
+
+/* Active State - Keeps Underline */
+.nav-link:active,
+.nav-link.active {
+  color: #0A3D12;
+  text-decoration: underline;
+  font-weight: bold;
+}
+
+
 
 /* Home Page */
 .home {
@@ -101,18 +180,18 @@ header .logo-link h1 {
   transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
 }
 
+/* Hover Effect */
 .home .register-button:hover {
-  transform: scale(1.1); /* Pop-up effect */
-  box-shadow: 0px 3px 12px rgba(16, 86, 26, 0.6); /* Add shadow to create a lifting effect */
-  background-color: #1B7D2A; /* Slightly lighter green */
-  color: #FFF;
+  background: linear-gradient(135deg, #0E4817, #09320F);
+  transform: scale(1.05);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
 }
   
   /* ✨ Glow effect */
 
   .cbo-cards-container {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(550px, 1fr)); /* Adjusted for responsiveness */
+    grid-template-columns: repeat(auto-fill, minmax(550px, 1fr)); /* Responsive */
     gap: 20px;
     padding: 20px 0;
   }
@@ -123,32 +202,56 @@ header .logo-link h1 {
   }
   
   .cbo-card {
-    background-color: white;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(245, 245, 245, 0.7));
     padding: 20px;
-    border-radius: 8px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-    min-height: 250px; /* Set a minimum height for consistent size */
-    box-sizing: border-box; /* Ensure padding and borders are part of the total height/width */
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+    min-height: 260px;
+    box-sizing: border-box;
     display: flex;
     flex-direction: column;
+    position: relative;
+    overflow: hidden;
   }
   
+  /* Hover Effect - No Blur */
   .cbo-card:hover {
-    background-color: #f0f0f0;
-    transform: translateY(-5px);
-    cursor: pointer;
-    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+    background: linear-gradient(135deg, rgba(240, 240, 240, 1), rgba(255, 255, 255, 0.9));
+    transform: translateY(-6px) scale(1.02) rotateX(5deg);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
   }
   
+  /* Subtle glowing effect */
+  .cbo-card::before {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.2) 10%, transparent 60%);
+    transition: opacity 0.5s ease;
+    opacity: 0;
+  }
+  
+  .cbo-card:hover::before {
+    opacity: 1;
+  }
+  
+  /* Title Styling */
   .cbo-card h3 {
     color: #10561A;
-    font-size: 1.5rem;
-    margin-bottom: 10px;
+    font-size: 1.6rem;
+    margin-bottom: 12px;
+    font-weight: bold;
+    transition: color 0.3s ease;
   }
   
-
-
+  .cbo-card:hover h3 {
+    color: #0A3F14;
+  }
+  
 
 /*Navigation*/
 .step-nav {
