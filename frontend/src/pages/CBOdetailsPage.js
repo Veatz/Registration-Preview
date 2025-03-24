@@ -143,7 +143,7 @@ const CBOdetailsPage = () => {
         </table>
       </div>
         
-        <h3 style={{textAlign: "center"}}>Annual Production</h3>
+      <h3 style={{ textAlign: "center" }}>Annual Production</h3>
         {cbo.operationDetails?.annual_production?.length > 0 ? (
           <div className="table-container">
             <table className="styled-table">
@@ -154,6 +154,7 @@ const CBOdetailsPage = () => {
                   <th>Quantity</th>
                   <th>Unit</th>
                   <th>Market Value (PHP)</th>
+                  <th>Total Value (PHP)</th> {/* Added Total Value column */}
                 </tr>
               </thead>
               <tbody>
@@ -163,7 +164,14 @@ const CBOdetailsPage = () => {
                     <td>{item.type}</td>
                     <td>{item.quantity}</td>
                     <td>{item.unit}</td>
-                    <td>{item.market_value}</td>
+                    <td>
+                      {new Intl.NumberFormat("en-PH", { style: "currency", currency: "PHP" }).format(item.market_value || 0)}
+                    </td>
+                    <td>
+                      {new Intl.NumberFormat("en-PH", { style: "currency", currency: "PHP" }).format(
+                        (item.quantity || 0) * (item.market_value || 0)
+                      )}
+                    </td>
                   </tr>
                 ))}
               </tbody>
@@ -173,37 +181,48 @@ const CBOdetailsPage = () => {
           <p>No production data available.</p>
         )}
 
-        <div className="table-container">
-          <table className="styled-table">
-            <thead>
-              <tr>
-                <th colSpan="2" style={{ textAlign: "center", padding: "5px" }}>
-                  Financial Overview
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td style={{ textAlign: "left", padding: "5px" }}><strong>Total Assets:</strong></td>
-                <td style={{ textAlign: "left", padding: "5px" }}>
-                  {cbo.operationDetails?.total_assets || "N/A"}
-                </td>
-              </tr>
-              <tr>
-                <td style={{ textAlign: "left", padding: "5px" }}><strong>Total Liabilities:</strong></td>
-                <td style={{ textAlign: "left", padding: "5px" }}>
-                  {cbo.operationDetails?.total_liabilities || "N/A"}
-                </td>
-              </tr>
-              <tr>
-                <td style={{ textAlign: "left", padding: "5px" }}><strong>Annual Gross Income:</strong></td>
-                <td style={{ textAlign: "left", padding: "5px" }}>
-                  {cbo.operationDetails?.annual_gross_income || "N/A"}
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
+
+      <div className="table-container">
+        <table className="styled-table">
+          <thead>
+            <tr>
+              <th colSpan="2" style={{ textAlign: "center", padding: "5px" }}>
+                Financial Overview
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style={{ textAlign: "left", padding: "5px" }}><strong>Total Assets:</strong></td>
+              <td style={{ textAlign: "left", padding: "5px" }}>
+                {new Intl.NumberFormat("en-PH", { style: "currency", currency: "PHP" }).format(
+                  cbo.operationDetails?.annual_production.reduce(
+                    (sum, item) => sum + (item.quantity || 0) * (item.market_value || 0),
+                    0
+                  ) || 0
+                )}
+              </td>
+            </tr>
+            <tr>
+              <td style={{ textAlign: "left", padding: "5px" }}><strong>Total Liabilities:</strong></td>
+              <td style={{ textAlign: "left", padding: "5px" }}>
+                {new Intl.NumberFormat("en-PH", { style: "currency", currency: "PHP" }).format(
+                  cbo.operationDetails?.total_liabilities || 0
+                )}
+              </td>
+            </tr>
+            <tr>
+              <td style={{ textAlign: "left", padding: "5px" }}><strong>Annual Gross Income:</strong></td>
+              <td style={{ textAlign: "left", padding: "5px" }}>
+                {new Intl.NumberFormat("en-PH", { style: "currency", currency: "PHP" }).format(
+                  cbo.operationDetails?.annual_gross_income || 0
+                )}
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
 
       <h3 style={{ textAlign: "center", margin: "5px auto" }}>Procurement Experience</h3>
         {cbo.operationDetails?.procurement_experience?.length > 0 ? (

@@ -62,11 +62,21 @@ const OperationStep = ({ formData, setFormData, errors, nextStep, prevStep }) =>
     const updatedProduction = [...formData.operationDetails.annual_production];
     updatedProduction[index][field] =
       field === "quantity" || field === "market_value" ? parseFloat(value) || 0 : value;
+    
+    // Calculate total value
+    updatedProduction[index].total_value = parseFloat(
+      (updatedProduction[index].quantity * updatedProduction[index].market_value).toFixed(2)
+    );
+  
+    // Calculate new total assets (sum of all total_values)
+    const totalAssets = updatedProduction.reduce((sum, item) => sum + item.total_value, 0).toFixed(2);
+  
     setFormData({
       ...formData,
       operationDetails: {
         ...formData.operationDetails,
         annual_production: updatedProduction,
+        total_assets: parseFloat(totalAssets), // Update total_assets
       },
     });
   };
@@ -260,67 +270,74 @@ const OperationStep = ({ formData, setFormData, errors, nextStep, prevStep }) =>
         <label>Annual Production:</label>
         <div className="table-wrapper">
           <table className="annual-production-table">
-            <thead>
-              <tr>
-                <th>Product</th>
-                <th>Type</th>
-                <th>Quantity</th>
-                <th>Unit</th>
-                <th>Market Value (PHP)</th>
-                <th>Action</th>
-              </tr>
-            </thead>
-            <tbody>
-              {formData.operationDetails.annual_production.map((item, index) => (
-                <tr key={index}>
-                  <td>
-                  <input
-                    type="text"
-                    value={item.product || ""}
-                    onChange={(e) => handleProductionChange(index, "product", e.target.value)}
-                    required
-                  />
-                  </td>
-                  <td>
-                    <input
-                      type="text"
-                      value={item.type || ""}
-                      onChange={(e) => handleProductionChange(index, "type", e.target.value)}
-                      required
-                    />
-                  </td>
-                  <td>
-                    <input
-                      type="number"
-                      value={item.quantity || 0}
-                      onChange={(e) => handleProductionChange(index, "quantity", e.target.value)}
-                      required
-                    />
-                  </td>
-                  <td>
-                    <input
-                      type="text"
-                      value={item.unit || ""}
-                      onChange={(e) => handleProductionChange(index, "unit", e.target.value)}
-                      required
-                    />
-                  </td>
-                  <td>
-                    <input
-                      type="number"
-                      value={item.market_value || 0}
-                      onChange={(e) => handleProductionChange(index, "market_value", e.target.value)}
-                      required
-                    />
-                  </td>
-                  <td>
-                    <button type="button" className="remove-product-btn" onClick={() => removeProductionEntry(index)}>
-                    Remove
-                    </button>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
+          <thead>
+            <tr>
+              <th>Product</th>
+              <th>Type</th>
+              <th>Quantity</th>
+              <th>Unit</th>
+              <th>Market Value (PHP)</th>
+              <th>Total Value (PHP)</th> {/* New Column */}
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+          {formData.operationDetails.annual_production.map((item, index) => (
+            <tr key={index}>
+              <td>
+                <input
+                  type="text"
+                  value={item.product || ""}
+                  onChange={(e) => handleProductionChange(index, "product", e.target.value)}
+                  required
+                />
+              </td>
+              <td>
+                <input
+                  type="text"
+                  value={item.type || ""}
+                  onChange={(e) => handleProductionChange(index, "type", e.target.value)}
+                  required
+                />
+              </td>
+              <td>
+                <input
+                  type="number"
+                  value={item.quantity || 0}
+                  onChange={(e) => handleProductionChange(index, "quantity", e.target.value)}
+                  required
+                />
+              </td>
+              <td>
+                <input
+                  type="text"
+                  value={item.unit || ""}
+                  onChange={(e) => handleProductionChange(index, "unit", e.target.value)}
+                  required
+                />
+              </td>
+              <td>
+                <input
+                  type="number"
+                  value={item.market_value || 0}
+                  onChange={(e) => handleProductionChange(index, "market_value", e.target.value)}
+                  required
+                />
+              </td>
+              <td>
+                {/* Display total value in PHP format */}
+                <span>
+                  {new Intl.NumberFormat("en-PH", { style: "currency", currency: "PHP" }).format(item.total_value || 0)}
+                </span>
+              </td>
+              <td>
+                <button type="button" className="remove-product-btn" onClick={() => removeProductionEntry(index)}>Remove</button>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+
+
           </table>
           <button type="button" className="add-product-btn" onClick={addProductionEntry}>
             Add Product
@@ -351,14 +368,13 @@ const OperationStep = ({ formData, setFormData, errors, nextStep, prevStep }) =>
       </div>
 
       <div className="form-field">
-        <label>Total Assets:</label>
-        <input
-          type="number"
-          name="total_assets"
-          value={formData.operationDetails.total_assets}
-          onChange={handleInputChange}
-        />
-      </div>
+  <label>Total Assets (PHP):</label>
+  <input
+    type="text"
+    value={new Intl.NumberFormat("en-PH", { style: "currency", currency: "PHP" }).format(formData.operationDetails.total_assets || 0)}
+    readOnly
+  />
+</div>
 
       <div className="form-field">
         <label>Total Liabilities:</label>

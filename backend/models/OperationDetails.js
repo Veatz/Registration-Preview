@@ -45,8 +45,10 @@ const OperationDetailsSchema = new mongoose.Schema({
       quantity: { type: Number, required: true, min: 0 },
       unit: { type: String, required: true },
       market_value: { type: Number, required: true, min: 0 },
+      total_value: { type: Number, min: 0, default: function() { return this.quantity * this.market_value; } } // New field
     },
   ],
+  
   production_scope: { type: String , required: true},
   sales_scope: { type: String , required: true},
   total_assets: { type: Number, min: 0 },
