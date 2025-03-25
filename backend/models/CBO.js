@@ -43,8 +43,8 @@ const CBOSchema = new mongoose.Schema(
     
       businessPermit: { file: String, registryNo: String, dateOfIssuance: Date, dateOfValidity: Date },
       ffeDis: { file: String, registryNo: String, dateOfIssuance: Date, dateOfValidity: Date },
-      birRegistration: { file: String, registryNo: String, dateOfIssuance: Date, dateOfValidity: Date },
-      philGeps: { file: String, registryNo: String, dateOfIssuance: Date, dateOfValidity: Date },
+      birRegistration: { file: String,typeOfReg: String, registryNo: String, dateOfIssuance: Date, dateOfValidity: Date },
+      philGeps: { file: String, typeOfReg: String, registryNo: String, dateOfIssuance: Date, dateOfValidity: Date },
       rsbsa: { file: String, registryNo: String, dateOfIssuance: Date, dateOfValidity: Date },
       fishAr: { file: String, registryNo: String, dateOfIssuance: Date, dateOfValidity: Date },
       fda: { file: String, registryNo: String, dateOfIssuance: Date, dateOfValidity: Date },

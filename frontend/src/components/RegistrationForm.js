@@ -276,6 +276,14 @@ const RegistrationForm = () => {
     }
 
     if (step === 4) {
+      const secFileExists = formData.files.sec?.file;
+      const cdaFileExists = formData.files.cda?.file;
+    
+      if (!secFileExists && !cdaFileExists) {
+        newErrors.sec = "Please upload either a Securities and Exchange Commission (SEC) or a Cooperative Development Authority (CDA) document.";
+        newErrors.cda = "Please upload either a Securities and Exchange Commission (SEC) or a Cooperative Development Authority (CDA) document.";
+      }
+    
       Object.keys(formData.files).forEach((fileKey) => {
         if (formData.files[fileKey]?.file) {
           console.log(`File ${fileKey} exists`);
@@ -284,7 +292,7 @@ const RegistrationForm = () => {
         }
       });
     }
-
+    
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };

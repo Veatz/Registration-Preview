@@ -37,6 +37,7 @@ app.use(
         { name: "businessPermit", maxCount: 1 },
         { name: "ffeDis", maxCount: 1 },
         { name: "birRegistration", maxCount: 1 },
+        { name: "philGeps", maxCount: 1 },
         { name: "rsbsa", maxCount: 1 },
         { name: "fishAr", maxCount: 1 },
         { name: "fda", maxCount: 1 },

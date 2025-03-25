@@ -28,16 +28,27 @@ body {
   font-size: 3rem;  /* Increase the size */
   font-weight: 700;    /* Make it bolder */
   text-align: center;
-  color: #10561A;  /* Change to your desired color */
+  color: #fff;  /* Change to your desired color */
   text-transform: uppercase; /* Make it uppercase */
   letter-spacing: 2px;  /* Adds spacing between letters */
   padding: 15px 0;
+
+-webkit-text-stroke: 0.2px #28a745; /* Green border around text */
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2); /* Subtle shadow for depth */
 }
+
+
 /* Header Section */
 header {
-  background-color: #FFFF; /* White background */
+  background: rgba(0, 0, 0, 0.7); /* Dark tinted (semi-transparent) */
   color: white;
-  padding: 20px 0;
+  padding: 15px 0;
+  width: 100%;
+  top: 0;
+  left: 0;
+  z-index: 1000; /* Ensures it stays above content */
+  backdrop-filter: blur(5px); /* Adds slight blur for a premium look */
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.3); /* Soft shadow for depth */
 }
 
 .header h1 {
@@ -46,12 +57,13 @@ header {
   font-weight: bold;
   text-align: center;
   margin-bottom: 10px;
-  -webkit-text-stroke: 0.5px #EFDE1C; /* Stronger outline */
-  text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.8); /* Dark glow for contrast */
   padding: 10px 20px;
   display: inline-block;
   background: rgba(0, 0, 0, 0.5); /* Semi-transparent background */
   border-radius: 8px;
+
+  -webkit-text-stroke: 0.2px #28a745; /* Stronger outline */
+  text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.8); /* Dark glow for contrast */
 }
 
 .header::before {
@@ -68,35 +80,24 @@ header {
 /* Navigation Container */
 header .container {
   display: flex;
-  justify-content: space-between; /* Pushes Home link to the right */
+  justify-content: space-between;
   align-items: center;
   width: 90%;
   margin: 0 auto;
 }
 
-/* Logo & Title */
-header .logo-link {
-  text-decoration: none;
-  display: flex;
-  align-items: center;
-}
+/* Logo & */
 
 header .logo-img {
   width: 150px;
   height: auto;
   margin-right: 10px;
-  margin-left: 30px;
+  
+  /* Thin white border */
+  border: 2px solid #565555;
+  border-radius: 360px; /* Optional: Slightly rounded edges for a smoother look */
 }
 
-header .logo-link h1 {
-  margin: 0;
-  font-family: Poppins;
-  font-size: 2.5rem;
-  font-weight: bold;
-  color: #10561A;
-}
-
-/* Home Link (Upper Right) */
 /* Home Link (Upper Right) */
 .home-link {
   color: #10561A; /* Matches title color */
@@ -122,16 +123,9 @@ header .logo-link h1 {
   font-weight: bold;
 }
 
-/* Navigation Links Container */
-.nav-links {
-  display: flex;
-  gap: 20px; /* Space between links */
-  margin-left: auto; /* Align to the right */
-}
-
 /* Navigation Links */
 .nav-link {
-  color: #10561A;
+  color: #D4C217; /* Updated to main color */
   font-size: 1.5rem;
   font-weight: bold;
   text-decoration: none; /* No underline by default */
@@ -141,7 +135,7 @@ header .logo-link h1 {
 
 /* Hover Effect - Adds Underline */
 .nav-link:hover {
-  color: #0A3D12; /* Slightly darker green */
+  color: #C4B315; /* Slightly darker shade of #EBDE1A */
   text-decoration: underline;
   transform: scale(1.05);
 }
@@ -149,7 +143,7 @@ header .logo-link h1 {
 /* Active State - Keeps Underline */
 .nav-link:active,
 .nav-link.active {
-  color: #0A3D12;
+  color: #EBDE1A; /* Even darker shade for active state */
   text-decoration: underline;
   font-weight: bold;
 }

@@ -1,5 +1,5 @@
 import { NavLink } from 'react-router-dom';
-import logo from '../images/logo.png'; // Adjust path as needed
+import logo from '../images/EPAHP LOGO.png'; // Adjust path as needed
 
 const NavBar = () => {
   return (
@@ -11,7 +11,7 @@ const NavBar = () => {
         </NavLink>
 
         {/* Title (Not a Link) */}
-        <h1>EPAHP Digital Mapping System</h1>
+        <h1>EPAHP E-Registration Form</h1>
 
         {/* Navigation Links */}
         <nav className="nav-links">
