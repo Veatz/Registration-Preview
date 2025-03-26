@@ -11,7 +11,7 @@ const NavBar = () => {
         </NavLink>
 
         {/* Title (Not a Link) */}
-        <h1>EPAHP E-Registration Form</h1>
+        <h1>CBO Registration Portal</h1>
 
         {/* Navigation Links */}
         <nav className="nav-links">

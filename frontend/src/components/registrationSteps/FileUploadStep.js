@@ -14,7 +14,8 @@ const FileUploadStep = ({ formData, setFormData, prevStep, handleSubmit, loading
     salesInvoice: [],
     businessPermit: ["registryNo", "dateOfIssuance", "dateOfValidity"],
     ffeDis: ["registryNo", "dateOfIssuance", "dateOfValidity"],
-    birRegistration: ["registryNo", "dateOfIssuance", "dateOfValidity"],
+    birRegistration: ["typeOfRegistration","registryNo", "dateOfIssuance", "dateOfValidity"],
+    philGeps: ["typeOfRegistration","registryNo", "dateOfIssuance", "dateOfValidity"],
     rsbsa: ["registryNo", "dateOfIssuance", "dateOfValidity"],
     fishAr: ["registryNo", "dateOfIssuance", "dateOfValidity"],
     fda: ["registryNo", "dateOfIssuance", "dateOfValidity"],
@@ -78,6 +79,7 @@ const FileUploadStep = ({ formData, setFormData, prevStep, handleSubmit, loading
       "businessPermit",
       "ffeDis",
       "birRegistration",
+      "philGeps",
       "rsbsa",
       "fishAr",
       "fda",
@@ -171,7 +173,7 @@ const FileUploadStep = ({ formData, setFormData, prevStep, handleSubmit, loading
                             type={
                               subField.includes("date")
                                 ? "date"
-                                : subField.includes("year") || subField.includes("registryNo")
+                                : subField.includes("year")
                                 ? "number"
                                 : "text"
                             }
